@@ -1,5 +1,11 @@
 # @sveltejs/message-box
 
+## 1.1.5
+
+### Patch Changes
+
+- Only treat `%word%` placeholders as variables so literal percentages are preserved ([#17](https://github.com/sveltejs/message-box/pull/17))
+
 ## 1.1.4
 
 ### Patch Changes
