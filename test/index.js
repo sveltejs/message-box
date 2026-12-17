@@ -40,6 +40,30 @@ test('parses a simple message', () => {
 	]);
 });
 
+test('only splits messages at headings of the same level', () => {
+	const markdown = deindent(`
+		## foo
+
+		> First message
+
+		#### Fine print
+
+		> Quoted details
+
+		## bar
+
+		> Second message
+	`);
+
+	const messages = parse(markdown);
+
+	assert.deepEqual(
+		messages.map((message) => message.code),
+		['foo', 'bar']
+	);
+	assert.equal(messages[0].details, '#### Fine print\n\n> Quoted details');
+});
+
 test('parses a message with variables', () => {
 	const markdown = deindent(`
 		## foo
