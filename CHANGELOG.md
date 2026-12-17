@@ -1,5 +1,11 @@
 # @sveltejs/message-box
 
+## 1.1.4
+
+### Patch Changes
+
+- Only split messages at headings of the same level ([#15](https://github.com/sveltejs/message-box/pull/15))
+
 ## 1.1.3
 
 ### Patch Changes
