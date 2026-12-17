@@ -35,7 +35,7 @@ export function parse(markdown) {
 		messages.push({
 			code,
 			variants: sections.map((section) => {
-				for (const match of section.matchAll(/%(.+?)%/g)) {
+				for (const match of section.matchAll(/%(\w+)%/g)) {
 					variables.add(match[1]);
 				}
 

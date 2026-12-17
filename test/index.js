@@ -76,6 +76,18 @@ test('parses a message with variables', () => {
 	assert.deepEqual(messages[0].variants[0].variables, ['stuff']);
 });
 
+test('ignores literal percentages when parsing variables', () => {
+	const markdown = deindent(`
+		## invalid_offset
+
+		> Expected a keyframe offset between 0% and 100%, received %value%
+	`);
+
+	const [message] = parse(markdown);
+
+	assert.deepEqual(message.variants[0].variables, ['value']);
+});
+
 test('parses a message with multiple variants', () => {
 	const markdown = deindent(`
 		## foo
