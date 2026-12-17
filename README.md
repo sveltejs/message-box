@@ -143,7 +143,7 @@ The markdown should contain a list of messages, where each message begins with a
 > This is a variant with %foo% and %bar% variables
 ```
 
-Any additional content before the next heading (such as a detailed explanation of the message, suitable for inclusion in documentation) is stored as the message `details`.
+Any additional content before the next heading of the same level (such as a detailed explanation of the message, suitable for inclusion in documentation) is stored as the message `details`.
 
 The variant is selected based on which values are provided — for example if a function generated from the variants above is called with `{ foo: '...' }` but no `bar`, then the second variant will be selected.
 

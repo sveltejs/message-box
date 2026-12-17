@@ -11,19 +11,18 @@ export function parse(markdown) {
 	/** @type {Message[]} */
 	const messages = [];
 
-	for (const match of markdown.matchAll(/#+ (.+?)\n\n([^]+?)(?=$|\n\n#+ )/g)) {
-		const [_, code, text] = match;
+	for (const match of markdown.matchAll(
+		/(#+) (.+?)\n\n([^]+?)(?=$|\n\n\1 )/g
+	)) {
+		const [, , code, text] = match;
 
 		if (seen.has(code)) {
 			throw new Error(`Duplicate message code ${code}`);
 		}
 
 		const sections = text.trim().split('\n\n');
-		const details = [];
-
-		while (!sections[sections.length - 1].startsWith('> ')) {
-			details.unshift(/** @type {string} */ (sections.pop()));
-		}
+		const index = sections.findIndex((section) => !section.startsWith('> '));
+		const details = index === -1 ? [] : sections.splice(index);
 
 		if (sections.length === 0) {
 			throw new Error('No message text');
